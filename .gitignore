@@ -1,0 +1,24 @@
+# Verilator build artifacts
+obj_dir/
+*.vcd
+*.fst
+*.log
+
+# Yosys outputs
+*.json
+*.blif
+synth_*.v
+
+# OpenSTA
+*.rpt
+
+# OpenLane
+runs/
+*.gds
+*.lef
+*.def
+
+# Editor
+*.swp
+*~
+.vscode/
