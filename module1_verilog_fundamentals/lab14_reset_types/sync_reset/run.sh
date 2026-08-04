@@ -2,11 +2,7 @@
 set -e
 
 # Step 1: Compile with Verilator
-verilator --binary -j 0 -Wall \
-  sync_reset_ff.v \
-  sync_reset_tb.v \
-  --top sync_reset_tb --timing \
-  --CFLAGS "-std=c++20" --trace
+verilator --binary -j 0 -Wall sync_reset_ff.v sync_reset_tb.v --top sync_reset_tb --timing --CFLAGS "-std=c++20" --trace
 
 # Step 2: Run simulation
 cd obj_dir
