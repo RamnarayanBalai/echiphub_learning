@@ -1,0 +1,64 @@
+read_verilog shift_register _synth.v  
+# Links the loaded netlist and library to the top module name  
+iii)  link_design shift_register  
+# Loads your timing constraints from an SDC file  
+iv) read_sdc shift_register .sdc 
+# Runs timing analysis to check all timing constraints and generates a report.  
+v) report_checks  
+ 
+OBSERV ATION:  
+• Detect setup and hold timing violations  
+• Examine input and output delay constraints  
+• Review total negative slack and worst slack reports  
+ 
+OUTPUT:  
+Report s: 
+For 10ns:  
+➔ for setup  
+ 
+ 
+   
+ 
+ 
+ 
+➔ for hold  
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+For 5ns:  
+➔ for setup  
+ 
+ 
+ 
+➔ for hold  
+ 
+ 
+   
+ 
+ 
+ 
+COMPARISION : 
+ 
+Timing  
+ Setup  
+ 
+Path-1   Path-2 Hold  
+ 
+Path-1                         Path-2 
+10ns  0.94                               1.69  1.74                               -0.38  
+   
+5ns -4.06                             -2.86 1.74                               -0.38 
+   
+ 
+Note:  Timing can be met by  changing constraints  in sdc.  
+ 
+CONCLUSION : 
+OpenSTA verifies the timing of the synthesized shift register  design using gate -level netlist and 
+timing constraints. The analysis confirms that all critical paths meet setup and hold 
+requirements, with positive slack values. No timing violations are detected, ensuring reliable 
+operation at the specified clock freque ncy. The clock, reset, and counter increment logic show 

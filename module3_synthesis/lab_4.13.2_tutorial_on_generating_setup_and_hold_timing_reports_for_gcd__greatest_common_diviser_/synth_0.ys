@@ -1,0 +1,105 @@
+read_verilog gcd_synth.v  
+# Links the loaded netlist and library to the top module name  
+iii). link_design gcd 
+# Loads your timing constraints from an SDC file  
+iv). read_sdc gcd.sdc 
+# Runs timing analysis to check all timing constraints and generates a report.  
+v).report_checks  
+ 
+OBSERV ATION:  
+• Detect setup and hold timing violations  
+• Examine input and output delay constraints  
+• Review total negative slack and worst slack reports  
+OUTPUT:  
+Reports:  
+For 10ns:  
+➔ for setup  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+➔ for hold  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+➔ for setup  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+➔ for hold  
+ 
+ 
+ 
+ 
+ 
+   
+ 
+ 
+ 
+COMPARISION:  
+ 
+Timing  Setup  Hold  
+ Path 1                           Path 2  Path 1                           Path 2  
+10ns  5.44                                   5.04  6.70                                  0.32  
+   
+5ns 0.44                                  0.02  6.70                                  0.32 
+   
+ 
+Note:  Timing can be  changed  by changing constraints in sdc.  
+CONCLUSION : 
+OpenSTA verifies the timing of the synthesized  GCD  design using gate -level netlist and timing 
+constraints. The analysis confirms that all critical paths meet setup and hold requirements, with 
+positive slack values. No timing violations are detected, ensuring reliable operation at the 
+specified clock frequ ency. The clock, reset, and counter increment logic show correct timing 

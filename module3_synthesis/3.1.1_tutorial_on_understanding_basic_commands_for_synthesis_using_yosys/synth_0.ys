@@ -1,0 +1,30 @@
+read_verilog mux_2x1.v //This loads  the Verilog  RTL source  code  into Yosys . 
+ 
+ 
+ 
+Step  5 : Define  the Top Module  and Check  Hierarchy  
+hierarchy  -check -top mux_2x1 // top module  name  depends  on RTL 
+ 
+ 
+Step  6 : Translate  Processes  and Optimize  
+proc; opt; fsm; opt; memory; opt 
+• proc  – Converts  behavioral  constructs  like always blocks  into processes.  
+• fsm – Extracts  and optimizes  finite  state machines.  
+• memory  – Translates  memory  elements  if present.  
+• opt – Optimizes  design  after each  transformation.  
+ 
+ 
+Step 7 : Technology Mapping  
+# mapping  to internal  cell library 
+techmap; opt  
+Step  8 : Map  Flip-Flops  to Library  Cells  
+# Assigns flip -flops to available library cells. 
+dfflibmap  -liberty osu018_stdcells.lib    
+Step 9 : Logic Mapping using ABC  
+# mapping logic  to mycells.lib  
+abc -liberty osu018_stdcells.lib    
+Step  10 : Clean  
+# Clean  up unused  cells and signals  after mapping  
+Clean 
+Step  11 : Visualize  the Design  
+show 

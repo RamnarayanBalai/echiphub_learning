@@ -1,0 +1,16 @@
+read_verilog alu16bit .v 
+# Set the top -level module and check hierarchy  
+hierarchy -check -top alu16bit   
+# high level stuff  
+proc; opt; fsm; opt; memory; opt  
+# mapping to internal cell library  
+techmap; opt  
+# mapping flip -flops to mycells.lib  
+dfflibmap -liberty osu018_stdcells.lib  
+# mapping logic to mycells.lib  
+abc -liberty osu018_stdcells.lib  
+# Clean up unused cells and signals after mapping  
+clean 
+# Write the final synthesized gate -level netlist to a new 
+Verilog file   
+write_verilog alu16bit_synth.v  

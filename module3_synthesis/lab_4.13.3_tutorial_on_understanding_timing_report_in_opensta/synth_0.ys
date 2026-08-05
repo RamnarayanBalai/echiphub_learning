@@ -1,0 +1,20 @@
+read_verilog d_ff_synth .v 
+ 
+ 
+Step 4: Linking design  
+Link_design d_ff  
+ 
+Step 5: Read SDC  
+read_sdc d_ff.sdc 
+ 
+ 
+   
+ 
+Step 5: Timing  Report  
+report_checks  
+ 
+ 
+-  
+• Startpoint : The clock pin ( f1:CLK ) where the timing path begins  
+• Endpoint : The signal or port ( out) where the timing path ends.  
+• Slack : The difference between required time and arrival time, showing timing 

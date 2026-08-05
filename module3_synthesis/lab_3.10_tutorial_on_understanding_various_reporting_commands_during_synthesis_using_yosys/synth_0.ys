@@ -1,0 +1,8 @@
+read_verilog counter.v  
+# Elaborate design  
+hierarchy -check -top counter  
+# Run synthesis  
+proc; opt; fsm; opt; memory; opt  
+techmap; opt  
+# Write the synthesized netlist  
+write_verilog counter_4bit .v 

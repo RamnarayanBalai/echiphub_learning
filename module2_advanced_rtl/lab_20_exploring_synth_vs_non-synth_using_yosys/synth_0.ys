@@ -1,0 +1,25 @@
+read_verilog and_gate.v   
+#(This command reads the Verilog Input File named and_gate.v)  
+hierarchy -check -top and_gate  
+#(This command checks the hierarchy of the design from the top with the top -level module 
+name as and_gate)  
+ 
+proc; opt; fsm; opt; memory; opt  
+#(This command performs the internal processes done by yosys tool as well as map the 
+fsms, and memory block if any are present in the design)  
+ 
+techmap; opt  
+#(This command maps the design to your internal cell library)  
+ 
+dfflibmap -liberty /home/<coe -
+no>/Desktop/Technology_PDKs/osu018/osu018_stdcells.lib  
+#(This command maps the flip -flops present in your design to your standard cell library)  
+ 
+abc –liberty /home/<coe -
+no>/Desktop/Technology_PDKs/osu018/osu018_stdcells.lib  
+#(This command maps the logic of your design to your standard cell library )  
+clean  
+#(This command removes the unused wires if any from your design)     
+ 
+ 
+show 

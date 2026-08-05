@@ -1,4 +1,0 @@
-read_verilog design.v
-synth -top top_module
-write_json top.json
-write_verilog synth.v
