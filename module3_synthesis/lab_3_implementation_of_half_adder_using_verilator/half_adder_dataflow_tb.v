@@ -27,7 +27,6 @@ carry);  // 1 + 1
   // Dump waveform data for GTKWave  
   initial begin  
     $dumpfile("half_adder_dataflow.vcd");  // Output VCD file  
-    $dumpvars(0, half_adder_dataflow_tb);  // (Dump all 
-variables in testbench ) 
+    $dumpvars(0, half_adder_dataflow_tb);  // (Dump all  variables in testbench ) 
   end 
 endmodule

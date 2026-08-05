@@ -29,9 +29,7 @@ module async_fifo #(
     end else if (wr_en && !wr_full) begin  
       mem[wr_ptr] <= wr_data;  
       wr_ptr <= wr_ptr + 1;  
-      wr_full <= ((wr_ptr + 1) == rd_ptr);  // Simple full 
-condition  
-    end else begin  
+      wr_full <= ((wr_ptr + 1) == rd_ptr);  // Simple full  condition   end else begin  
       wr_full <= ((wr_ptr + 1) == rd_ptr);  
     end 
   end 
@@ -45,9 +43,7 @@ condition
       rd_data <= mem[rd_ptr];  
       rd_ptr <= rd_ptr + 1;     
  
-      rd_empty <= (rd_ptr + 1 == wr_ptr);  // Simple empty 
-condition  
-    end else begin  
+      rd_empty <= (rd_ptr + 1 == wr_ptr);  // Simple empty  condition   end else begin  
       rd_empty <= (rd_ptr == wr_ptr);  
     end 
   end 

@@ -22,17 +22,9 @@ module alu16bit (
             4'b0101: tmp = ~(A | B);          // NOR  
             4'b0110: tmp = ~(A & B);          // NAND  
             4'b0111: tmp = ~(A ^ B);          // XNOR  
-            4'b1000: tmp = A << 1;            // Logical Shift 
-Left 
-            4'b1001: tmp = A >> 1;            // Logical Shift 
-Right 
-            4'b1010: tmp = {A[14:0], A[15]};  // Rotate Left  
+            4'b1000: tmp = A << 1;            // Logical Shift  Left  4'b1001: tmp = A >> 1;            // Logical Shift  Right  4'b1010: tmp = {A[14:0], A[15]};  // Rotate Left  
             4'b1011: tmp = {A[0], A[15:1]};   // Rotate Right  
-            4'b1100: tmp = (A > B) ? 16'd1 : 16'd0;   // Greater 
-comparison  
-            4'b1101: tmp = (A == B) ? 16'd1 : 16'd0;  // Equal 
-comparison  
-            default: tmp = 17'h00000;  
+            4'b1100: tmp = (A > B) ? 16'd1 : 16'd0;   // Greater  comparison   4'b1101: tmp = (A == B) ? 16'd1 : 16'd0;  // Equal  comparison   default: tmp = 17'h00000;  
         endcase 
         // Assign outputs  
         ALU_Out  = tmp[15:0];  

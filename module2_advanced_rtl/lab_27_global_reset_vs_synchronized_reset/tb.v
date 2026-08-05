@@ -6,13 +6,7 @@ module tb;
  wire rst_sync;  
    // Clock  
  always #5 clk = ~clk;  
- // DUTs 
-    counter_async u_async (.clk(clk), .rst(rst), 
-.count(cnt_async));  
-    reset_sync  u_sync  (.clk(clk), .rst_async(rst), 
-.rst_sync(rst_sync));  
-    counter_sync  u_syncc (.clk(clk), .rst_sync(rst_sy nc), 
-.count(cnt_sync));  
+ // DUTs  counter_async u_async (.clk(clk), .rst(rst),  .count(cnt_async));   reset_sync  u_sync  (.clk(clk), .rst_async(rst),  .rst_sync(rst_sync));   counter_sync  u_syncc (.clk(clk), .rst_sync(rst_sy nc),  .count(cnt_sync));  
   
  initial begin  
         $dumpfile("dump.vcd");  

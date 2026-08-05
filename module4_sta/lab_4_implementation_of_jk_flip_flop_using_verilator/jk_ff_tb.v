@@ -14,12 +14,7 @@ module jk_ff_tb;
     ); 
     // Clock generation: 10 ns period  
     always #5 clk = ~clk;  
-    // Monitor  the input and output  
-    initial begin$monitor("%0t|preset=%b j=%b  k=%b|q=%b 
-qn=%b",$time,preset,j,k,q,qn);     
- 
-     
-end 
+    // Monitor  the input and output   initial begin$monitor("%0t|preset=%b j=%b  k=%b|q=%b  qn=%b",$time,preset,j,k,q,qn);      end 
     initial begin  
         // Initial values  
         clk    = 0;  

@@ -30,9 +30,7 @@ carry);  // 1 + 1
   end 
   // Dump VCD waveform for GTKWave  
   initial begin  
-    $dumpfile("half_adder_behavioral.vcd");// (VCD output 
-filename ) 
-    $dumpvars(0, half_adder_behavioral_tb); // (Dump all 
-signals in this testbench ) 
+    $dumpfile("half_adder_behavioral.vcd");// (VCD output  filename ) 
+    $dumpvars(0, half_adder_behavioral_tb); // (Dump all  signals in this testbench ) 
   end 
 endmodule

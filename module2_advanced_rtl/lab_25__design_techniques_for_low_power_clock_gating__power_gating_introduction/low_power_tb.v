@@ -35,8 +35,7 @@ module low_power_tb;
     // All counters run for ten cycles     
      
 #10 enable = 1; power_on = 1;  // All active  
-    #30 enable = 0;                // Clock -gated stops, 
-baseline keeps going  
+    #30 enable = 0;                // Clock -gated stops,  baseline keeps going  
     #20 power_on = 0;              // Power -gated freezes  
     #20 enable = 1; power_on = 1;  // All active again  
     #40 $finish;  
